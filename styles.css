@@ -1,0 +1,886 @@
+/* ==========================================================================
+   Editorial Academic Design System — Kendro Vincent (羅秉政)
+   ========================================================================== */
+
+/* ---------- Global Typography & Layout ---------- */
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  background-color: var(--ed-bg);
+  color: var(--ed-ink);
+  letter-spacing: -0.006em;
+}
+
+h1, h2, h3, h4, .h1, .h2, .h3, .h4 {
+  font-family: "Newsreader", "Noto Serif TC", Georgia, serif;
+  color: var(--ed-ink-strong);
+  letter-spacing: -0.015em;
+}
+
+p {
+  margin-bottom: 1.15rem;
+}
+
+a {
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition: color 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
+}
+
+/* Constrain full-width pages to a refined editorial container */
+.ed-container,
+body .ed-container.page-columns {
+  display: block !important;
+  width: 100%;
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 0.5rem 0.5rem 2.5rem;
+}
+
+/* ---------- Navigation Bar ---------- */
+.navbar {
+  background-color: var(--ed-nav-bg) !important;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--ed-border) !important;
+  padding-top: 0.85rem;
+  padding-bottom: 0.85rem;
+  box-shadow: none !important;
+}
+
+.navbar .quarto-navbar-tools .quarto-navigation-tool,
+.navbar #quarto-search .aa-DetachedSearchButton,
+.navbar #quarto-search .aa-DetachedSearchButton .aa-DetachedSearchButtonIcon,
+.navbar #quarto-search svg,
+.navbar .navbar-toggler {
+  color: var(--ed-ink-muted) !important;
+}
+
+body.quarto-light .navbar[data-bs-theme="dark"] .navbar-toggler-icon {
+  filter: invert(0.8);
+}
+
+.navbar .quarto-navbar-tools .quarto-navigation-tool:hover,
+.navbar #quarto-search .aa-DetachedSearchButton:hover .aa-DetachedSearchButtonIcon {
+  color: var(--ed-ink-strong) !important;
+}
+
+.navbar-brand {
+  font-family: "Newsreader", "Noto Serif TC", Georgia, serif;
+  font-weight: 600;
+  font-size: 1.28rem;
+  letter-spacing: -0.015em;
+  color: var(--ed-ink-strong) !important;
+}
+
+.navbar-nav .nav-link {
+  font-size: 0.9rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: var(--ed-ink-muted) !important;
+  padding: 0.4rem 0.85rem !important;
+  position: relative;
+  transition: color 0.18s ease;
+}
+
+.navbar-nav .nav-link:hover,
+.navbar-nav .nav-link.active {
+  color: var(--ed-ink-strong) !important;
+}
+
+.navbar-nav .nav-link.active::after {
+  content: "";
+  position: absolute;
+  left: 0.85rem;
+  right: 0.85rem;
+  bottom: 0.1rem;
+  height: 1.5px;
+  background-color: var(--ed-accent-warm);
+  border-radius: 2px;
+}
+
+/* Hide empty or redundant title block on custom-hero homepage */
+#title-block-header:empty,
+body.home-page #title-block-header {
+  display: none !important;
+}
+
+/* Refined page header on interior pages (Research, Teaching, Notes) */
+#title-block-header.quarto-title-block {
+  margin-bottom: 2.2rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--ed-border);
+}
+
+#title-block-header .title {
+  font-size: 2.35rem;
+  font-weight: 500;
+  margin-bottom: 0.35rem;
+}
+
+#title-block-header .subtitle,
+#title-block-header .description {
+  color: var(--ed-ink-muted);
+  font-size: 1.05rem;
+  margin-top: 0.25rem;
+}
+
+/* ---------- Homepage Editorial Hero ---------- */
+.ed-hero,
+body .ed-hero.page-columns {
+  display: grid !important;
+  grid-template-columns: 1.42fr 1fr !important;
+  gap: 2.75rem !important;
+  align-items: start;
+  padding: 1.75rem 0 2.75rem;
+  border-bottom: 1px solid var(--ed-border);
+}
+
+.ed-hero:last-child,
+body .ed-hero.page-columns:last-child {
+  border-bottom: none;
+  padding-bottom: 1rem;
+}
+
+.ed-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: 0.74rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--ed-accent-warm);
+  margin-bottom: 0.9rem;
+}
+
+.ed-eyebrow::before {
+  content: "";
+  display: inline-block;
+  width: 26px;
+  height: 1.5px;
+  background-color: var(--ed-accent-warm);
+}
+
+.ed-hero-name {
+  font-family: "Newsreader", "Noto Serif TC", Georgia, serif;
+  font-size: clamp(2.3rem, 4vw, 3.05rem);
+  font-weight: 500;
+  line-height: 1.12;
+  color: var(--ed-ink-strong);
+  margin: 0 0 1.15rem 0;
+  letter-spacing: -0.02em;
+}
+
+.ed-hero-name-zh {
+  font-family: "Noto Serif TC", "Newsreader", serif;
+  font-weight: 500;
+  font-size: 0.62em;
+  color: var(--ed-ink-muted);
+  margin-left: 0.45rem;
+  letter-spacing: 0.06em;
+  vertical-align: baseline;
+}
+
+.ed-hero-role {
+  font-family: "Newsreader", Georgia, serif;
+  font-style: italic;
+  font-size: 1.25rem;
+  color: var(--ed-accent);
+  margin-bottom: 1.25rem;
+}
+
+.ed-hero-bio {
+  font-size: 1.03rem;
+  line-height: 1.78;
+  color: var(--ed-ink);
+  max-width: 58ch;
+  margin-bottom: 1.5rem;
+}
+
+.ed-hero-bio p:last-child {
+  margin-bottom: 0;
+}
+
+/* Tactile Academic Profile Links */
+.ed-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-top: 1.35rem;
+}
+
+.ed-pill-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.42rem 0.88rem;
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--ed-ink-strong) !important;
+  background-color: var(--ed-surface);
+  border: 1px solid var(--ed-border-strong);
+  border-radius: 999px;
+  text-decoration: none !important;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02);
+  transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease, color 0.16s ease;
+}
+
+.ed-pill-link i {
+  color: var(--ed-accent);
+  font-size: 0.92rem;
+}
+
+.ed-pill-link:hover {
+  transform: translateY(-1px);
+  border-color: var(--ed-accent-warm);
+  color: var(--ed-accent-warm) !important;
+  box-shadow: var(--ed-shadow);
+}
+
+.ed-pill-link:hover i {
+  color: var(--ed-accent-warm);
+}
+
+/* Right-hand Academic Dossier Card */
+.ed-dossier {
+  background-color: var(--ed-surface);
+  border: 1px solid var(--ed-border);
+  border-top: 3px solid var(--ed-accent);
+  border-radius: 10px;
+  padding: 1.5rem 1.55rem;
+  box-shadow: var(--ed-shadow);
+  position: relative;
+}
+
+.ed-dossier-photo {
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--ed-border);
+  margin-bottom: 1rem;
+  display: block;
+}
+
+.ed-dossier-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 0.85rem;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid var(--ed-border);
+}
+
+.ed-dossier-title {
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--ed-ink-faint);
+  margin: 0;
+}
+
+.ed-monogram {
+  font-family: "Newsreader", Georgia, serif;
+  font-size: 0.92rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--ed-accent);
+  background: var(--ed-accent-soft);
+  padding: 0.2rem 0.55rem;
+  border-radius: 5px;
+}
+
+.ed-dossier-item {
+  margin-bottom: 0.95rem;
+}
+
+.ed-dossier-item:last-child {
+  margin-bottom: 0;
+}
+
+.ed-dossier-label {
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--ed-ink-faint);
+  margin-bottom: 0.18rem;
+}
+
+.ed-dossier-value {
+  font-size: 0.9rem;
+  line-height: 1.48;
+  color: var(--ed-ink);
+}
+
+.ed-dossier-value p {
+  margin-bottom: 0;
+}
+
+.ed-dossier-sub {
+  display: block;
+  font-size: 0.82rem;
+  color: var(--ed-ink-muted);
+}
+
+/* ---------- Editorial Section Headers ---------- */
+.ed-section {
+  padding: 2.6rem 0;
+  border-bottom: 1px solid var(--ed-border);
+}
+
+.ed-section:last-child {
+  border-bottom: none;
+  padding-bottom: 1rem;
+}
+
+.ed-section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.ed-section-kicker {
+  display: block;
+  font-family: "Inter", sans-serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--ed-accent-warm);
+  margin-bottom: 0.25rem;
+}
+
+.ed-section-title {
+  font-family: "Newsreader", "Noto Serif TC", Georgia, serif;
+  font-size: 1.7rem;
+  font-weight: 500;
+  margin: 0 !important;
+  border: none !important;
+  padding: 0 !important;
+  color: var(--ed-ink-strong);
+}
+
+.ed-more-link {
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: var(--ed-accent) !important;
+  text-decoration: none !important;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.ed-more-link:hover {
+  color: var(--ed-accent-warm) !important;
+}
+
+/* ---------- Research Pillars (2x2 Grid) ---------- */
+.ed-pillars {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.1rem;
+}
+
+.ed-pillar-card {
+  background-color: var(--ed-surface);
+  border: 1px solid var(--ed-border);
+  border-radius: 10px;
+  padding: 1.3rem 1.4rem;
+  box-shadow: var(--ed-shadow);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.ed-pillar-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--ed-shadow-hover);
+  border-color: var(--ed-border-strong);
+}
+
+.ed-pillar-num {
+  font-family: "Newsreader", Georgia, serif;
+  font-style: italic;
+  font-size: 0.92rem;
+  color: var(--ed-accent-warm);
+  margin-bottom: 0.3rem;
+  display: block;
+}
+
+.ed-pillar-title {
+  font-family: "Newsreader", "Noto Serif TC", Georgia, serif;
+  font-size: 1.18rem;
+  font-weight: 500;
+  color: var(--ed-ink-strong);
+  margin: 0 0 0.45rem 0;
+}
+
+.ed-pillar-desc {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--ed-ink-muted);
+  margin: 0;
+}
+
+.ed-pillar-desc p {
+  margin-bottom: 0;
+}
+
+/* ---------- Publication Cards & Bibliographic List ---------- */
+.ed-pub-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+}
+
+.ed-pub {
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  gap: 1rem;
+  padding: 1.15rem 1.3rem;
+  background-color: var(--ed-surface);
+  border: 1px solid var(--ed-border);
+  border-radius: 10px;
+  box-shadow: var(--ed-shadow);
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.ed-pub:hover {
+  border-color: var(--ed-border-strong);
+  box-shadow: var(--ed-shadow-hover);
+}
+
+.ed-pub-year {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--ed-ink-faint);
+  padding-top: 0.18rem;
+}
+
+.ed-pub-title {
+  font-family: "Newsreader", "Noto Serif TC", Georgia, serif;
+  font-size: 1.14rem;
+  font-weight: 500;
+  line-height: 1.38;
+  color: var(--ed-ink-strong);
+  margin: 0 0 0.3rem 0;
+}
+
+.ed-pub-title a {
+  color: var(--ed-ink-strong) !important;
+  text-decoration: underline;
+  text-decoration-color: var(--ed-border-strong);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  transition: color 0.18s ease, text-decoration-color 0.18s ease;
+}
+
+.ed-pub-title a:hover {
+  color: var(--ed-accent-warm) !important;
+  text-decoration-color: var(--ed-accent-warm);
+}
+
+.ed-pub-title p {
+  margin-bottom: 0;
+}
+
+.ed-pub-authors {
+  font-size: 0.88rem;
+  color: var(--ed-ink-muted);
+  margin-bottom: 0.35rem;
+}
+
+.ed-pub-authors p {
+  margin-bottom: 0;
+}
+
+.ed-pub-venue {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.88rem;
+}
+
+.ed-pub-venue p {
+  margin-bottom: 0;
+}
+
+.ed-pub-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.38rem;
+  margin-top: 0.48rem;
+}
+
+.ed-journal {
+  font-family: "Newsreader", Georgia, serif;
+  font-style: italic;
+  font-size: 0.98rem;
+  color: var(--ed-accent-warm);
+  font-weight: 500;
+}
+
+.ed-tag {
+  display: inline-block;
+  font-family: "Inter", sans-serif;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  padding: 0.14rem 0.55rem;
+  border-radius: 999px;
+  background-color: var(--ed-tag-bg);
+  color: var(--ed-tag-ink);
+}
+
+/* ---------- Teaching & Latest Notes Split ---------- */
+.ed-split {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 1.75rem;
+}
+
+.ed-panel {
+  background-color: var(--ed-surface);
+  border: 1px solid var(--ed-border);
+  border-radius: 10px;
+  padding: 1.45rem 1.55rem;
+  box-shadow: var(--ed-shadow);
+}
+
+.ed-course-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 0.7rem 0;
+  border-bottom: 1px dashed var(--ed-border);
+}
+
+.ed-course-row:first-of-type {
+  padding-top: 0.25rem;
+}
+
+.ed-course-row:last-of-type {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.ed-course-en {
+  font-weight: 500;
+  font-size: 0.95rem;
+  color: var(--ed-ink-strong);
+}
+
+.ed-course-zh {
+  font-family: "Noto Serif TC", serif;
+  font-size: 0.86rem;
+  color: var(--ed-ink-muted);
+  white-space: nowrap;
+}
+
+/* Expandable Syllabus Index for Teaching page */
+.ed-syllabus-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1.25rem;
+  margin-bottom: 0.7rem;
+}
+
+.ed-syllabus-count {
+  font-size: 0.8rem;
+  color: var(--ed-ink-faint);
+}
+
+.ed-syllabus-toggle-all {
+  background: none;
+  border: none;
+  padding: 0.15rem 0.2rem;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--ed-accent);
+  cursor: pointer;
+  transition: color 0.16s ease;
+}
+
+.ed-syllabus-toggle-all:hover {
+  color: var(--ed-accent-warm);
+}
+
+.ed-syllabus-index {
+  background-color: var(--ed-surface);
+  border: 1px solid var(--ed-border);
+  border-radius: 10px;
+  box-shadow: var(--ed-shadow);
+  overflow: hidden;
+}
+
+.ed-syllabus-item {
+  border-bottom: 1px solid var(--ed-border);
+  transition: box-shadow 0.18s ease, background-color 0.18s ease;
+}
+
+.ed-syllabus-item:last-child {
+  border-bottom: none;
+}
+
+.ed-syllabus-item[open] {
+  box-shadow: inset 3px 0 0 var(--ed-accent);
+}
+
+.ed-syllabus-summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.15rem 1.4rem;
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 0.16s ease;
+}
+
+.ed-syllabus-summary::-webkit-details-marker {
+  display: none;
+}
+
+.ed-syllabus-summary::marker {
+  content: "";
+}
+
+.ed-syllabus-summary:hover {
+  background-color: var(--ed-surface-subtle);
+}
+
+.ed-syllabus-summary:focus-visible {
+  outline: 2px solid var(--ed-accent);
+  outline-offset: -2px;
+}
+
+.ed-syllabus-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.85rem;
+  min-width: 0;
+}
+
+.ed-syllabus-num {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--ed-ink-faint);
+  flex-shrink: 0;
+  min-width: 1.5rem;
+}
+
+.ed-syllabus-title {
+  font-family: "Newsreader", "Noto Serif TC", Georgia, serif;
+  font-size: 1.18rem;
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--ed-ink-strong);
+}
+
+.ed-syllabus-zh {
+  font-family: "Noto Serif TC", serif;
+  font-size: 0.92rem;
+  color: var(--ed-accent-warm);
+  flex-shrink: 0;
+}
+
+.ed-syllabus-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  flex-shrink: 0;
+}
+
+.ed-syllabus-chevron {
+  width: 1.05rem;
+  height: 1.05rem;
+  color: var(--ed-ink-muted);
+  transition: transform 0.2s ease, color 0.16s ease;
+}
+
+.ed-syllabus-item[open] .ed-syllabus-chevron {
+  transform: rotate(180deg);
+  color: var(--ed-accent-warm);
+}
+
+.ed-syllabus-body {
+  padding: 0.1rem 1.4rem 1.35rem 3.75rem;
+}
+
+.ed-syllabus-mobile-tag {
+  display: none;
+  margin-bottom: 0.55rem;
+}
+
+.ed-syllabus-body p {
+  font-size: 0.93rem;
+  line-height: 1.68;
+  color: var(--ed-ink-muted);
+  max-width: 68ch;
+  margin-bottom: 0.85rem;
+}
+
+.ed-topic-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.ed-topic-chip {
+  display: inline-block;
+  font-size: 0.76rem;
+  font-weight: 500;
+  padding: 0.18rem 0.58rem;
+  border-radius: 6px;
+  background-color: var(--ed-surface-subtle);
+  color: var(--ed-ink-muted);
+  border: 1px solid var(--ed-border);
+}
+
+/* Note preview card */
+.ed-note-preview {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.ed-note-meta {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.76rem;
+  color: var(--ed-ink-faint);
+  margin-bottom: 0.45rem;
+}
+
+.ed-note-title {
+  font-family: "Newsreader", Georgia, serif;
+  font-size: 1.25rem;
+  font-weight: 500;
+  line-height: 1.35;
+  margin-bottom: 0.55rem;
+}
+
+.ed-note-title a {
+  color: var(--ed-ink-strong) !important;
+  text-decoration: none;
+}
+
+.ed-note-title a:hover {
+  color: var(--ed-accent-warm) !important;
+}
+
+.ed-note-excerpt {
+  font-size: 0.9rem;
+  color: var(--ed-ink-muted);
+  line-height: 1.62;
+  margin-bottom: 1rem;
+}
+
+/* ---------- Interior Headings, Code Blocks & Footer ---------- */
+main.content h2 {
+  font-size: 1.55rem;
+  margin-top: 2.2rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid var(--ed-border);
+}
+
+div.sourceCode {
+  background-color: var(--ed-surface) !important;
+  border: 1px solid var(--ed-border) !important;
+  border-radius: 8px !important;
+  box-shadow: var(--ed-shadow);
+  margin: 1.25rem 0;
+}
+
+pre.sourceCode {
+  padding: 1rem 1.15rem !important;
+  font-size: 0.88rem;
+  line-height: 1.6;
+}
+
+.callout {
+  background-color: var(--ed-surface) !important;
+  border: 1px solid var(--ed-border) !important;
+  border-left: 3.5px solid var(--ed-accent) !important;
+  border-radius: 8px !important;
+}
+
+/* Quarto Blog Listing refinement */
+.quarto-post {
+  background-color: var(--ed-surface);
+  border: 1px solid var(--ed-border) !important;
+  border-radius: 10px;
+  padding: 1.3rem 1.45rem !important;
+  margin-bottom: 1rem;
+  box-shadow: var(--ed-shadow);
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.quarto-post:hover {
+  border-color: var(--ed-border-strong) !important;
+  box-shadow: var(--ed-shadow-hover);
+}
+
+.nav-footer {
+  border-top: 1px solid var(--ed-border) !important;
+  padding-top: 1.4rem;
+  padding-bottom: 1.4rem;
+  font-size: 0.84rem;
+}
+
+/* ---------- Responsive Breakpoints ---------- */
+@media (max-width: 860px) {
+  .ed-hero,
+  body .ed-hero.page-columns,
+  .ed-split,
+  .ed-pillars {
+    grid-template-columns: 1fr !important;
+  }
+
+  .ed-hero,
+  body .ed-hero.page-columns {
+    gap: 1.75rem !important;
+    padding-top: 1rem;
+  }
+
+  .ed-pub {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+}
+
+@media (max-width: 680px) {
+  .ed-syllabus-summary {
+    padding: 1rem 1.05rem;
+    align-items: flex-start;
+  }
+
+  .ed-syllabus-meta .ed-tag {
+    display: none;
+  }
+
+  .ed-syllabus-mobile-tag {
+    display: block;
+  }
+
+  .ed-syllabus-body {
+    padding: 0.1rem 1.05rem 1.15rem 1.05rem;
+  }
+}
